@@ -1,5 +1,7 @@
 {
-  "name": "parcel-project-template",
+  "name": "cropper-app",
+  "version": "1.0.0",
+  "description": "Image cropping app with Parcel and Cropper.js",
   "source": "src/index.html",
   "browserslist": "> 0.5%, last 2 versions, not dead",
   "scripts": {
@@ -7,6 +9,11 @@
     "build": "parcel build"
   },
   "devDependencies": {
-    "parcel": "^2.12.0"
-  }
+    "parcel": "^2.16.0"
+  },
+  "dependencies": {
+    "cropperjs": "^2.0.1",
+    "i18next": "^25.5.2"
+  },
+  "type": "module"
 }
