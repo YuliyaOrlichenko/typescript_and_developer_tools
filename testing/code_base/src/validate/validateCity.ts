@@ -4,6 +4,7 @@ export function validateCityName(cityName: string): {
   isValid: boolean;
   message: string;
 } {
+  // Проверка обязательности
   if (!cityName || typeof cityName !== 'string') {
     return {
       isValid: false,
@@ -11,22 +12,28 @@ export function validateCityName(cityName: string): {
     };
   }
 
+  const trimmedCity = cityName.trim();
+
+  // Проверка пустой строки после обрезки
+  if (trimmedCity.length === 0) {
+    return {
+      isValid: false,
+      message: errors.city.empty,
+    };
+  }
+
+  // Проверка escape-символов
   const escapeCharsPattern = /[<>&"]/;
-  if (escapeCharsPattern.test(cityName)) {
+  if (escapeCharsPattern.test(trimmedCity)) {
     return {
       isValid: false,
       message: errors.city.escape,
     };
   }
 
-  if (cityName.length === 0) {
-    return {
-      isValid: false,
-      message: errors.city.empty,
-    };
-  }
+  // Проверка допустимых символов
   const validCharsPattern = /^[a-zA-Z\s\-!À-ž]+$/;
-  if (!validCharsPattern.test(cityName)) {
+  if (!validCharsPattern.test(trimmedCity)) {
     return {
       isValid: false,
       message: errors.city.invalid,
@@ -38,3 +45,4 @@ export function validateCityName(cityName: string): {
     message: errors.city.valid,
   };
 }
+
